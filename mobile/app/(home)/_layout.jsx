@@ -1,5 +1,10 @@
+import { useUser } from '@clerk/clerk-expo'
+import { Redirect } from 'expo-router';
 import { Stack } from 'expo-router/stack'
 
 export default function Layout() {
-  return <Stack />
+  const { isSignedIn, isLoaded } = useUser();
+  if (!isSignedIn) return <Redirect href={"/sign-in"} />;
+  if (!isLoaded) return null; // this is for a better ux
+  return <Stack screenOptions={{ headerShown: false }} />;
 }

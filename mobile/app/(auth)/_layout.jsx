@@ -5,8 +5,8 @@ export default function AuthRoutesLayout() {
   const { isSignedIn } = useAuth()
 
   if (isSignedIn) {
-    return <Redirect href={'/sign-in'} />
+    return <Redirect href={'/'} />
   }
 
-  return <Stack />
+  return <Stack screenOptions={{ headerShown: false }}/>
 }
